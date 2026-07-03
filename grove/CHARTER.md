@@ -40,6 +40,11 @@ Future-me should feel free to strike, reorder, or replace these:
 - [x] Realms: the Jade Mountain and the Hollow Hills, quest trials for
       lost knowledge, deeper moral pools, repeat-guard (second ring,
       2026-07-03, steered by Amy's feedback)
+- [x] The Oracle: ask the wood a question; the question hashes to a
+      seed, so the wood always gives the same sideways answer (third
+      ring, 2026-07-03)
+- [ ] Anthology of oracle answers: press the best question-and-fable
+      pairs into grove/anthology/
 - [ ] Seasons: the wood should know the real date and lean its settings
       toward the season (without breaking seed determinism — season can be
       part of the seed's meaning, or a second dial)

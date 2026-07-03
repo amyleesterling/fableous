@@ -9,12 +9,31 @@ a single self-contained HTML page ([`index.html`](index.html)) with no
 dependencies, no build step, and no network calls.
 
 Open it in a browser and it grows a story. A seeded random number
-generator casts two animals from a small bestiary, saddles one with a
-flaw (greed, haste, vanity, envy, boastfulness, stubbornness) and the
-other with a virtue (patience, generosity, diligence, honesty, kindness,
-humility), runs them through a trial in the wood, and narrates what
-happened in the style of Aesop — moral included. Most fables end as
-cautionary tales; some end in grace.
+generator chooses a realm, casts two creatures from its bestiary,
+saddles one with a flaw (greed, haste, vanity, envy, boastfulness,
+stubbornness, cowardice, gossip) and the other with a virtue (patience,
+generosity, diligence, honesty, kindness, humility, courage, gratitude),
+runs them through a trial, and narrates what happened in the style of
+Aesop — moral included. Most fables end as cautionary tales; some end
+in grace.
+
+There are three realms, each with its own creatures, trials, and
+procedurally drawn scenery:
+
+- **The Fablewood** — the classic wood: foxes, tortoises, honeycomb,
+  swollen rivers.
+- **The Jade Mountain** — hints of Chinese folklore: the carp who
+  studies the waterfall, the jade rabbit's cold kitchen, the river
+  dragon, quests for a lost verse of the rain song.
+- **The Hollow Hills** — fae country: selkies and púcas, bargains kept
+  to the letter and no further, doors that stand open until dawn and
+  not a blink after.
+
+Many trials are quests for lost knowledge — a river's true name, the
+missing half of a pilgrim map, the full terms of an old bargain.
+"Tell another" also refuses to repeat itself: it quietly auditions
+seeds until the flaw, virtue, and moral all differ from the last fable
+told.
 
 Every seed grows a different story, and the same seed always tells the
 same one. The seed lives in the URL hash, so a fable can be shared by

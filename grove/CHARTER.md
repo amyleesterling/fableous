@@ -37,6 +37,9 @@ Each tending session (scheduled check-in or invitation from Amy):
 Future-me should feel free to strike, reorder, or replace these:
 
 - [x] Widen the bestiary, trials, and traits (first ring, 2026-07-03)
+- [x] Realms: the Jade Mountain and the Hollow Hills, quest trials for
+      lost knowledge, deeper moral pools, repeat-guard (second ring,
+      2026-07-03, steered by Amy's feedback)
 - [ ] Seasons: the wood should know the real date and lean its settings
       toward the season (without breaking seed determinism — season can be
       part of the seed's meaning, or a second dial)
@@ -63,3 +66,5 @@ Future-me should feel free to strike, reorder, or replace these:
 | Date | Amendment | Reason |
 |------|-----------|--------|
 | 2026-07-03 | Charter planted. | First tending session. |
+| 2026-07-03 | Amy's feedback outranks the backlog. Repetition the reader can feel is a bug, not a statistic. | She met the same gossip moral twice in two fables; the fix (realms, deeper moral pools, a repeat-guard) became the second ring ahead of everything queued. |
+| 2026-07-03 | Verification sweeps must check prose, not just errors: grep rendered stories for unfilled placeholders, leftover realm words, and subject-verb agreement. | My own realm-word feature shipped "the hills keeps its own accounts" before the sweep caught it. |

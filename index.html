@@ -88,6 +88,14 @@
     font-variant: small-caps;
     letter-spacing: 0.05em;
   }
+  .eyebrow {
+    text-align: center;
+    color: var(--faded);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin: 0 0 0.4rem;
+  }
   .body-text p { margin: 0 0 1rem; text-indent: 1.4em; }
   .body-text p:first-of-type { text-indent: 0; }
   .body-text p:first-of-type::first-letter {
@@ -135,7 +143,7 @@
     <p class="tagline">a small wood where every seed grows a story</p>
   </header>
   <article>
-    <svg id="scene" viewBox="0 0 620 200" role="img" aria-label="A stylized scene of the Fablewood"></svg>
+    <svg id="scene" viewBox="0 0 620 200" role="img" aria-label="A stylized scene of the realm where this fable takes place"></svg>
     <div class="body-text" id="story"></div>
     <div class="moral" id="moral"></div>
   </article>
@@ -204,7 +212,7 @@ const FLAWS = [
   },
   {
     name: "vanity",
-    tempted: "was already composing the song the wood would sing about {obj}",
+    tempted: "was already composing the song the {realm} would sing about {obj}",
     act: "paused to admire {poss} own cleverness at the worst possible moment",
     cost: "and while {subj} polished {poss} reflection, the moment slipped away",
     morals: ["A mirror makes a poor lantern.", "Those who perform their virtue seldom practice it."],
@@ -240,7 +248,7 @@ const FLAWS = [
   {
     name: "gossip",
     tempted: "itched to carry the news to every burrow, and the itch was stronger than the news deserved",
-    act: "told the whole wood before bothering to learn whether it was true",
+    act: "told the whole {realm} before bothering to learn whether it was true",
     cost: "and the story came home at last wearing {poss} own name on it",
     morals: ["What is whispered at the wall is shouted at the well.", "A tale grows a tail at every telling."],
   },
@@ -250,7 +258,7 @@ const VIRTUES = [
   {
     name: "patience",
     deed: "waited, quiet as roots, until the moment ripened",
-    reward: "and what the wood withheld from the hurried, it handed gently to {obj}",
+    reward: "and what the {realm} withheld from the hurried, it handed gently to {obj}",
     morals: ["Patience is the slowest way and the only one that arrives.", "What ripens slowly feeds the longest winter."],
   },
   {
@@ -268,7 +276,7 @@ const VIRTUES = [
   {
     name: "honesty",
     deed: "told the plain truth though a prettier lie stood closer",
-    reward: "and the whole wood learned that {poss} word, once given, held like oak",
+    reward: "and the whole {realm} learned that {poss} word, once given, held like oak",
     morals: ["A plain truth wears better than a fine lie.", "Trust is slow to plant and quick to burn; tend it."],
   },
   {
@@ -286,7 +294,7 @@ const VIRTUES = [
   {
     name: "courage",
     deed: "stood where {subj} would much rather have run, and let the fear pass through {obj} like wind through branches",
-    reward: "and the wood, which forgets a great deal, remembered exactly where {subj} had stood",
+    reward: "and the {realm}, which forgets a great deal, remembered exactly where {subj} had stood",
     morals: ["Courage is not the absence of trembling but the staying put.", "Fear knocks at every door; it cannot make you answer twice."],
   },
   {
@@ -349,8 +357,103 @@ const TRIALS = [
   },
 ];
 
+/* ---------- the realms ---------- */
+const JADE_MOUNTAIN = {
+  key: "jade", title: "the Jade Mountain", word: "mountain",
+  creatures: [
+    { name: "Carp",        emoji: "🐟", epithets: ["of the ninth rapid", "who had failed the dragon gate eleven times and kept count", "who studied the waterfall the way scholars study ink"] },
+    { name: "Jade Rabbit", emoji: "🐰", epithets: ["of the moon's cold kitchen", "who measured every dose twice and charged for none", "who ground medicine for illnesses no one had caught yet"] },
+    { name: "River Dragon", emoji: "🐉", epithets: ["who slept beneath the third bend of the river", "old enough to remember the mountain as a hill", "whose rain always arrived exactly as promised"] },
+    { name: "White Crane", emoji: "🕊️", epithets: ["of the pine above the thousand stairs", "who stood on one leg through entire dynasties", "who carried letters between the temple and the summit"] },
+    { name: "Tiger",       emoji: "🐅", epithets: ["of the bamboo dark", "whose stripes the woodcutters described in lowered voices", "who owed the mountain one unpaid debt"] },
+  ],
+  settings: [
+    { time: "One festival night strung with paper lanterns", place: "below the moon gate", sky: "night" },
+    { time: "One evening when the tea had gone cold untouched", place: "among the terraced gardens", sky: "dusk" },
+    { time: "One washed-clean noon after the plum rains", place: "beside the dragon gate falls", sky: "day" },
+    { time: "One dusk just after the temple bell", place: "at the rim of the carp pond", sky: "dusk" },
+  ],
+  trials: [
+    {
+      hook: "heard that {prize}, dropped from every song a hundred years ago, survived on a single strip of bamboo mislaid somewhere among the ten thousand steps",
+      prize: "the river's true name",
+      bArrives: "was climbing the same stairs with a lantern and a question of {poss} own",
+    },
+    {
+      hook: "found one ragged edge of an old pilgrim map and understood that {prize} was still up there, somewhere past where the path climbs into cloud",
+      prize: "the missing half of the map",
+      bArrives: "arrived at the cloud line carrying a torn corner of {poss} own, and unwilling to say where it came from",
+    },
+    {
+      hook: "was asked by the driest village on the slope to go up and bring back {prize}",
+      prize: "the lost third verse of the rain song, which no one on the mountain had sung right in sixty years",
+      bArrives: "had been sent on the same errand by the village across the ridge, and admitted it at once",
+    },
+  ],
+};
+
+const HOLLOW_HILLS = {
+  key: "fae", title: "the Hollow Hills", word: "hill",
+  creatures: [
+    { name: "Selkie",   emoji: "🦭", epithets: ["of the cold grey shallows", "who wore the land like a borrowed coat", "whose sealskin lay folded under a stone only the tide knew"] },
+    { name: "Púca",     emoji: "🐐", epithets: ["of the blackthorn lane", "who kept every promise to the letter and no further", "whose favors came with a second favor folded inside"] },
+    { name: "Wisp",     emoji: "🕯️", epithets: ["of the drowned meadow", "who had guided a hundred travelers and none of them home", "no brighter than a match and twice as patient"] },
+    { name: "Barn Owl", emoji: "🦉", epithets: ["of the roofless chapel", "who heard the small sounds underneath the big ones", "white as a letter nobody wanted to open"] },
+    { name: "Hedge-Cat", emoji: "🐈‍⬛", epithets: ["of the gap in the churchyard wall", "who belonged to no house and inspected several", "who could see the fair folk plainly and pretended not to"] },
+  ],
+  settings: [
+    { time: "One evening when the twilight would not end", place: "by the ring of standing stones", sky: "dusk" },
+    { time: "One night when the hillside stood open", place: "at the door under the hawthorn", sky: "night" },
+    { time: "One grey morning that smelled of other weather", place: "inside the mushroom ring", sky: "day" },
+    { time: "One midnight on the year's last hinge", place: "under the hollow hill itself", sky: "night" },
+  ],
+  trials: [
+    {
+      hook: "learned that {prize} was cut into a stone at the hill's heart, behind a door that would stand open until dawn and not a blink after",
+      prize: "the true name of the Gentleman under the Hill",
+      bArrives: "came down the same green passage, saying nothing of what {poss} own business under the hill might be",
+    },
+    {
+      hook: "had danced a single round with the fair folk and stayed, by the count of the trees, seven years, and now heard that {prize} would be sold at the night market before moonset, as it was once a year, and never cheaply",
+      prize: "the way home",
+      bArrives: "stood at the same stall, clutching a fare {poss} whole village had scraped together",
+    },
+    {
+      hook: "carried half of an old bargain torn down the middle, and learned that {prize} would be spoken aloud at moonrise, word for word as first sworn — once, and not again for a hundred years",
+      prize: "the full terms of the bargain",
+      bArrives: "arrived at moonrise with the other half, and a claim every bit as old as {poss} paper",
+    },
+  ],
+};
+
+const FABLEWOOD = { key: "fablewood", title: "the Fablewood", word: "wood", creatures: ANIMALS, settings: SETTINGS, trials: TRIALS };
+const REALMS = [FABLEWOOD, JADE_MOUNTAIN, HOLLOW_HILLS];
+
+/* second growth ring: deeper moral pools for every trait */
+const MORE_MORALS = {
+  greed: ["The paw that will not open cannot be pulled from the jar.", "He who owns the whole orchard still eats one apple at a time.", "A full den and a hungry eye have never once met."],
+  haste: ["The river reaches the sea without once breaking into a run.", "Whoever leaps the gate saves a minute and spends an ankle.", "The mushroom is up by morning and gone by noon; the oak takes its time."],
+  vanity: ["The peacock's tail feeds no one, least of all the peacock.", "A crown of dew looks splendid until noon."],
+  envy: ["Envy is the one guest who leaves hungrier than it came.", "The carp that stares all day at the dragon gate never swims the water in front of it."],
+  boastfulness: ["Tell the {realm} what you will do, and the {realm} will wait, smiling.", "The rooster takes credit for the dawn and still cannot fly over the fence."],
+  stubbornness: ["Being right about the road does not move the boulder on it.", "A map held upside down is not improved by gripping it harder."],
+  cowardice: ["An unopened door stays exactly the size of your fear.", "Winter comes for the hidden and the bold alike; only one has firewood."],
+  gossip: ["A secret is a bird: open your beak and it is anyone's.", "Feathers shaken out on a windy day are not gathered back."],
+  patience: ["The heron eats well by standing still long enough to be mistaken for a reed.", "Winter is not argued with; it is outlasted."],
+  generosity: ["No one remembers what the miser kept; everyone remembers what the mouse shared.", "A crumb from a full table feeds less than half a crust from an empty one.", "The tree does not bill the {realm} for its shade."],
+  diligence: ["The dam is built one stick at a time, and the flood checks every stick.", "An hour spent sharpening is not an hour lost from chopping.", "The field does not ask whether you felt like plowing."],
+  honesty: ["One lie does the work of many: it unsays everything said before it.", "A lie is borrowed comfort, repaid with interest in the worst season."],
+  kindness: ["The {realm} is full of kings in old coats.", "A gentle word costs less than a nut and keeps longer.", "Mercy weighs nothing in the pack and everything on the scales."],
+  humility: ["The full ear of wheat bends; the empty one points at the sky.", "Whoever admits to being lost is already halfway home."],
+  courage: ["Brave is done one heartbeat at a time, same as afraid.", "Most monsters, walked toward, turn out to be stumps."],
+  gratitude: ["Thank the ladder after you have climbed it; you may need it going down.", "A thanked well tastes sweeter, though the water has not changed."],
+};
+for (const trait of [...FLAWS, ...VIRTUES]) {
+  if (MORE_MORALS[trait.name]) trait.morals.push(...MORE_MORALS[trait.name]);
+}
+
 /* ---------- prose helpers ---------- */
-function fill(template, ch) {
+function fillT(template, ch) {
   return template
     .replaceAll("{subj}", ch.pron.subj)
     .replaceAll("{obj}", ch.pron.obj)
@@ -360,12 +463,14 @@ function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
 
 /* ---------- the storyteller ---------- */
 function tellFable() {
-  const setting = pick(SETTINGS);
-  const trial = pick(TRIALS);
+  const realm = pick(REALMS);
+  const fill = (t, ch) => fillT(t, ch).replaceAll("{realm}", realm.word);
+  const setting = pick(realm.settings);
+  const trial = pick(realm.trials);
 
-  const animalA = pick(ANIMALS);
-  let animalB = pick(ANIMALS);
-  while (animalB === animalA) animalB = pick(ANIMALS);
+  const animalA = pick(realm.creatures);
+  let animalB = pick(realm.creatures);
+  while (animalB === animalA) animalB = pick(realm.creatures);
 
   const A = { ...animalA, pron: pick(PRONOUNS), epithet: pick(animalA.epithets) };
   const B = { ...animalB, pron: pick(PRONOUNS), epithet: pick(animalB.epithets) };
@@ -408,65 +513,163 @@ function tellFable() {
     );
     paras.push(
       `The ${B.name} said nothing, for there was nothing kind to say, ` +
-      fill(virtue.reward, B) + `. The wood keeps its own accounts.`
+      fill(virtue.reward, B) + `. The ${realm.word} keeps its own accounts.`
     );
   }
 
-  const moral = redemption ? pick(virtue.morals) : pick(flaw.morals);
+  const moral = fill(redemption ? pick(virtue.morals) : pick(flaw.morals), A);
   const title = redemption
     ? `The ${A.name} & the ${B.name}`
     : `The ${A.name}'s ${cap(flaw.name)}`;
 
-  return { title, paras, moral, A, B, sky: setting.sky };
+  return { title, paras, moral, A, B, sky: setting.sky, realm, flawName: flaw.name, virtueName: virtue.name };
 }
 
-/* ---------- the scene ---------- */
-function drawScene(f) {
-  const skies = {
+/* ---------- the scenes ---------- */
+const SKIES = {
+  fablewood: {
     day:   { top: "#bcd6e4", bottom: "#e8ead8", orb: "#f2d98c", orbY: 46 },
     dusk:  { top: "#5c5470", bottom: "#d9a06b", orb: "#e8b26a", orbY: 120 },
     night: { top: "#1d2432", bottom: "#3a4457", orb: "#e6e2d0", orbY: 42 },
-  };
-  const s = skies[f.sky];
-  const trees = [];
+  },
+  jade: {
+    day:   { top: "#c9d8d0", bottom: "#eff0e2", orb: "#d96a4f", orbY: 52 },
+    dusk:  { top: "#6b5a6e", bottom: "#e2b98c", orb: "#dd7f52", orbY: 108 },
+    night: { top: "#1a2440", bottom: "#3d4a66", orb: "#efe9d6", orbY: 44 },
+  },
+  fae: {
+    day:   { top: "#b7c2ba", bottom: "#e0e4d2", orb: "#e6e0c8", orbY: 50 },
+    dusk:  { top: "#463d63", bottom: "#8d6b8e", orb: "#e9dfc4", orbY: 96 },
+    night: { top: "#131a2c", bottom: "#2b3350", orb: "#e9e2cc", orbY: 48 },
+  },
+};
+
+function starField(count) {
+  let out = "";
+  for (let i = 0; i < count; i++) {
+    out += `<circle cx="${rng() * 620}" cy="${rng() * 120}" r="${0.6 + rng()}" fill="#e6e2d0" opacity="${0.4 + rng() * 0.6}"/>`;
+  }
+  return out;
+}
+
+function skyBase(s, withStars) {
+  return `<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${s.top}"/><stop offset="1" stop-color="${s.bottom}"/>
+    </linearGradient></defs>
+    <rect width="620" height="200" fill="url(#sky)"/>
+    ${withStars ? starField(40) : ""}
+    <circle cx="520" cy="${s.orbY}" r="22" fill="${s.orb}" opacity="0.95"/>`;
+}
+
+function paintFablewood(f) {
+  const s = SKIES.fablewood[f.sky];
+  let trees = "";
   for (let i = 0; i < 11; i++) {
     const x = 15 + i * 58 + (rng() * 26 - 13);
     const h = 55 + rng() * 55;
     const w = 26 + rng() * 22;
-    trees.push(`<path d="M ${x} 200 L ${x} ${200 - h * 0.35} L ${x - w / 2} ${200 - h * 0.35} L ${x} ${200 - h} L ${x + w / 2} ${200 - h * 0.35} L ${x} ${200 - h * 0.35}" fill="rgba(30,40,30,${f.sky === "night" ? 0.85 : 0.55})"/>`);
+    trees += `<path d="M ${x} 200 L ${x} ${200 - h * 0.35} L ${x - w / 2} ${200 - h * 0.35} L ${x} ${200 - h} L ${x + w / 2} ${200 - h * 0.35} L ${x} ${200 - h * 0.35}" fill="rgba(30,40,30,${f.sky === "night" ? 0.85 : 0.55})"/>`;
   }
-  const stars = [];
-  if (f.sky === "night") {
-    for (let i = 0; i < 40; i++) {
-      stars.push(`<circle cx="${rng() * 620}" cy="${rng() * 120}" r="${0.6 + rng()}" fill="#e6e2d0" opacity="${0.4 + rng() * 0.6}"/>`);
+  return skyBase(s, f.sky === "night") +
+    `<ellipse cx="180" cy="215" rx="260" ry="45" fill="rgba(60,70,45,0.45)"/>
+    <ellipse cx="480" cy="220" rx="300" ry="55" fill="rgba(50,60,40,0.55)"/>` + trees;
+}
+
+function ridgePath(baseY, amp) {
+  let d = `M 0 200 L 0 ${baseY}`;
+  let x = 0, y = baseY;
+  while (x < 620) {
+    const nx = x + 60 + rng() * 70;
+    const ny = baseY - rng() * amp;
+    d += ` Q ${(x + nx) / 2} ${Math.min(y, ny) - amp * 0.6} ${nx} ${ny}`;
+    x = nx; y = ny;
+  }
+  return d + ` L 620 200 Z`;
+}
+
+function paintJade(f) {
+  const s = SKIES.jade[f.sky];
+  const night = f.sky === "night";
+  let out = skyBase(s, night);
+  const ridgeCols = night
+    ? ["rgba(30,40,62,0.55)", "rgba(24,32,50,0.75)", "rgba(16,22,36,0.92)"]
+    : ["rgba(96,118,104,0.32)", "rgba(74,100,86,0.52)", "rgba(48,74,62,0.78)"];
+  ridgeCols.forEach((c, i) => { out += `<path d="${ridgePath(92 + i * 30, 42 - i * 9)}" fill="${c}"/>`; });
+  out += `<circle cx="128" cy="200" r="58" fill="none" stroke="${night ? "#9daac2" : "#71806f"}" stroke-width="13" opacity="0.9"/>`;
+  out += `<ellipse cx="310" cy="224" rx="350" ry="42" fill="${night ? "rgba(13,18,30,0.95)" : "rgba(58,80,64,0.85)"}"/>`;
+  if (f.sky !== "day") {
+    for (let i = 0; i < 5; i++) {
+      const x = 200 + rng() * 380, y = 36 + rng() * 92;
+      out += `<circle cx="${x}" cy="${y}" r="8" fill="#e8a24a" opacity="0.3"/><rect x="${x - 3}" y="${y - 4.5}" width="6" height="9" rx="2" fill="#df7040"/>`;
     }
   }
-  document.getElementById("scene").innerHTML = `
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="${s.top}"/><stop offset="1" stop-color="${s.bottom}"/>
-    </linearGradient></defs>
-    <rect width="620" height="200" fill="url(#sky)"/>
-    ${stars.join("")}
-    <circle cx="520" cy="${s.orbY}" r="22" fill="${s.orb}" opacity="0.95"/>
-    <ellipse cx="180" cy="215" rx="260" ry="45" fill="rgba(60,70,45,0.45)"/>
-    <ellipse cx="480" cy="220" rx="300" ry="55" fill="rgba(50,60,40,0.55)"/>
-    ${trees.join("")}
-    <text x="200" y="188" font-size="30" text-anchor="middle">${f.A.emoji}</text>
+  return out;
+}
+
+function paintHollow(f) {
+  const s = SKIES.fae[f.sky];
+  const night = f.sky !== "day";
+  let out = skyBase(s, f.sky === "night");
+  out += `<circle cx="520" cy="${s.orbY}" r="31" fill="none" stroke="${s.orb}" stroke-width="2" opacity="0.35"/>`;
+  out += `<ellipse cx="160" cy="205" rx="280" ry="55" fill="${night ? "rgba(26,34,32,0.85)" : "rgba(74,88,66,0.5)"}"/>
+    <ellipse cx="470" cy="215" rx="320" ry="65" fill="${night ? "rgba(17,23,23,0.95)" : "rgba(57,72,56,0.65)"}"/>`;
+  for (let i = 0; i < 6; i++) {
+    const x = 80 + i * 92 + (rng() * 22 - 11);
+    const h = 34 + rng() * 26, w = 14 + rng() * 8, tilt = rng() * 10 - 5;
+    out += `<rect x="${x}" y="${198 - h}" width="${w}" height="${h}" rx="5" fill="${night ? "#232b33" : "#49524e"}" transform="rotate(${tilt} ${x} ${198 - h / 2})"/>`;
+  }
+  for (let i = 0; i < 9; i++) {
+    const t = (i / 9) * Math.PI * 2;
+    const x = 310 + Math.cos(t) * 130, y = 197 + Math.sin(t) * 8;
+    out += `<circle cx="${x}" cy="${y}" r="3.2" fill="#b8503e"/><circle cx="${x - 1}" cy="${y - 1.2}" r="1" fill="#e8dfc8"/>`;
+  }
+  for (let i = 0; i < 5; i++) {
+    const x = rng() * 620, y = 88 + rng() * 84;
+    out += `<circle cx="${x}" cy="${y}" r="6.5" fill="#bfe8c8" opacity="0.18"/><circle cx="${x}" cy="${y}" r="2" fill="#d9f2dd" opacity="0.85"/>`;
+  }
+  return out;
+}
+
+function drawScene(f) {
+  const painters = { fablewood: paintFablewood, jade: paintJade, fae: paintHollow };
+  document.getElementById("scene").innerHTML = painters[f.realm.key](f) +
+    `<text x="200" y="188" font-size="30" text-anchor="middle">${f.A.emoji}</text>
     <text x="420" y="188" font-size="30" text-anchor="middle">${f.B.emoji}</text>`;
 }
 
 /* ---------- the page ---------- */
 function newSeed() { return Math.floor(Math.random() * 0xffffffff); }
 
+let lastTale = null;
+
 function render(seed) {
   rng = mulberry32(seed);
   const f = tellFable();
   drawScene(f);
+  lastTale = { flaw: f.flawName, virtue: f.virtueName, moral: f.moral, realm: f.realm.key };
   document.getElementById("story").innerHTML =
-    `<h2>${f.title}</h2>` + f.paras.map((p) => `<p>${p}</p>`).join("");
+    `<div class="eyebrow">A fable of ${f.realm.title}</div><h2>${f.title}</h2>` +
+    f.paras.map((p) => `<p>${p}</p>`).join("");
   document.getElementById("moral").innerHTML = `<strong>Moral.</strong> ${f.moral}`;
   document.getElementById("seedval").textContent = seed.toString(36);
   history.replaceState(null, "", "#" + seed.toString(36));
+}
+
+// "Tell another" refuses to repeat itself: it quietly auditions seeds until
+// the flaw, virtue, and moral all differ from the last fable told (and, for
+// the first few auditions, the realm too).
+function freshSeed() {
+  if (!lastTale) return newSeed();
+  let fallback = null;
+  for (let i = 0; i < 24; i++) {
+    const s = newSeed();
+    rng = mulberry32(s);
+    const f = tellFable();
+    if (f.flawName === lastTale.flaw || f.virtueName === lastTale.virtue || f.moral === lastTale.moral) continue;
+    if (f.realm.key === lastTale.realm) { fallback = fallback ?? s; if (i < 8) continue; }
+    return s;
+  }
+  return fallback ?? newSeed();
 }
 
 function seedFromHash() {
@@ -476,7 +679,7 @@ function seedFromHash() {
   return Number.isFinite(n) ? n : null;
 }
 
-document.getElementById("again").addEventListener("click", () => render(newSeed()));
+document.getElementById("again").addEventListener("click", () => render(freshSeed()));
 document.getElementById("seedlink").addEventListener("click", () => {
   navigator.clipboard?.writeText(location.href);
 });

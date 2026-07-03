@@ -51,6 +51,19 @@ Click **Tell another** to plant a new seed. The scene at the top —
 sky, sun or moon, treeline — is drawn procedurally from the same seed
 as the story.
 
+### The Oracle
+
+The wood also takes questions. Type one into the bar at the top —
+*"Should I take the job?"* — and the question is hashed into a seed,
+so the wood answers the way oracles always have: sideways, with a
+story and a moral, and with the same answer every time the same
+question is asked. Case and punctuation don't change the answer;
+rephrasing does. Oracle answers are shareable too:
+
+```
+index.html#q=Should%20I%20take%20the%20job%3F
+```
+
 ## The Grove
 
 The wood is tended. [`grove/CHARTER.md`](grove/CHARTER.md) is a

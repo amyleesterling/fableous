@@ -63,7 +63,38 @@
     text-align: center;
     color: var(--faded);
     font-style: italic;
-    margin: 0 0 1.6rem;
+    margin: 0 0 1.1rem;
+    font-size: 0.95rem;
+  }
+  #oracle {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: center;
+    margin: 0 auto 1.6rem;
+    max-width: 460px;
+  }
+  #oracle input {
+    flex: 1;
+    font-family: inherit;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.5rem 1.1rem;
+    min-width: 0;
+  }
+  #oracle input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  #oracle input::placeholder { color: var(--faded); opacity: 0.8; }
+  .epigraph {
+    text-align: center;
+    font-style: italic;
+    color: var(--faded);
+    margin: -0.4rem 0 1.1rem;
     font-size: 0.95rem;
   }
   #scene {
@@ -141,6 +172,10 @@
   <header>
     <h1>Fablewood</h1>
     <p class="tagline">a small wood where every seed grows a story</p>
+    <form id="oracle" autocomplete="off">
+      <input id="question" type="text" maxlength="140" placeholder="Ask the wood a question…" aria-label="Ask the wood a question">
+      <button type="submit">Consult</button>
+    </form>
   </header>
   <article>
     <svg id="scene" viewBox="0 0 620 200" role="img" aria-label="A stylized scene of the realm where this fable takes place"></svg>
@@ -637,22 +672,43 @@ function drawScene(f) {
     <text x="420" y="188" font-size="30" text-anchor="middle">${f.B.emoji}</text>`;
 }
 
+/* ---------- the oracle ---------- */
+// A question is hashed into a seed, so the wood always gives the same
+// answer to the same question — as oracles do.
+function fnv1a(str) {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 0x01000193);
+  }
+  return h >>> 0;
+}
+function normalizeQuestion(q) {
+  return q.toLowerCase().replace(/[^\p{L}\p{N}\s]/gu, "").replace(/\s+/g, " ").trim();
+}
+function esc(s) {
+  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
 /* ---------- the page ---------- */
 function newSeed() { return Math.floor(Math.random() * 0xffffffff); }
 
 let lastTale = null;
 
-function render(seed) {
+function render(seed, question = null) {
   rng = mulberry32(seed);
   const f = tellFable();
   drawScene(f);
   lastTale = { flaw: f.flawName, virtue: f.virtueName, moral: f.moral, realm: f.realm.key };
+  const epigraph = question
+    ? `<div class="epigraph">Asked of ${f.realm.title}: &ldquo;${esc(question)}&rdquo;</div>`
+    : "";
   document.getElementById("story").innerHTML =
-    `<div class="eyebrow">A fable of ${f.realm.title}</div><h2>${f.title}</h2>` +
+    `<div class="eyebrow">A fable of ${f.realm.title}</div><h2>${f.title}</h2>` + epigraph +
     f.paras.map((p) => `<p>${p}</p>`).join("");
   document.getElementById("moral").innerHTML = `<strong>Moral.</strong> ${f.moral}`;
   document.getElementById("seedval").textContent = seed.toString(36);
-  history.replaceState(null, "", "#" + seed.toString(36));
+  history.replaceState(null, "", question ? "#q=" + encodeURIComponent(question) : "#" + seed.toString(36));
 }
 
 // "Tell another" refuses to repeat itself: it quietly auditions seeds until
@@ -672,21 +728,43 @@ function freshSeed() {
   return fallback ?? newSeed();
 }
 
-function seedFromHash() {
+function parseHash() {
   const h = location.hash.slice(1);
   if (!h) return null;
+  if (h.startsWith("q=")) {
+    const q = decodeURIComponent(h.slice(2)).trim();
+    if (q) return { question: q };
+    return null;
+  }
   const n = parseInt(h, 36);
-  return Number.isFinite(n) ? n : null;
+  return Number.isFinite(n) ? { seed: n } : null;
 }
 
-document.getElementById("again").addEventListener("click", () => render(freshSeed()));
+function renderFromHash() {
+  const r = parseHash();
+  if (!r) return false;
+  if (r.question) {
+    render(fnv1a(normalizeQuestion(r.question)), r.question);
+    document.getElementById("question").value = r.question;
+  } else {
+    render(r.seed);
+  }
+  return true;
+}
+
+document.getElementById("again").addEventListener("click", () => {
+  document.getElementById("question").value = "";
+  render(freshSeed());
+});
+document.getElementById("oracle").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = document.getElementById("question").value.trim();
+  if (q) render(fnv1a(normalizeQuestion(q)), q);
+});
 document.getElementById("seedlink").addEventListener("click", () => {
   navigator.clipboard?.writeText(location.href);
 });
-window.addEventListener("hashchange", () => {
-  const s = seedFromHash();
-  if (s !== null) render(s);
-});
+window.addEventListener("hashchange", renderFromHash);
 
-render(seedFromHash() ?? newSeed());
+if (!renderFromHash()) render(newSeed());
 </script>

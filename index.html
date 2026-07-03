@@ -1,0 +1,443 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fablewood</title>
+<style>
+  :root {
+    --paper: #f7f1e3;
+    --ink: #2e2a24;
+    --faded: #6f6759;
+    --accent: #7a5c2e;
+    --rule: #d8cdb6;
+    --card-shadow: 0 2px 24px rgba(60, 45, 20, 0.18);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #23201b;
+      --ink: #e8e0d0;
+      --faded: #a2988a;
+      --accent: #d0a55e;
+      --rule: #453e33;
+      --card-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #23201b;
+    --ink: #e8e0d0;
+    --faded: #a2988a;
+    --accent: #d0a55e;
+    --rule: #453e33;
+    --card-shadow: 0 2px 24px rgba(0, 0, 0, 0.5);
+  }
+  :root[data-theme="light"] {
+    --paper: #f7f1e3;
+    --ink: #2e2a24;
+    --faded: #6f6759;
+    --accent: #7a5c2e;
+    --rule: #d8cdb6;
+    --card-shadow: 0 2px 24px rgba(60, 45, 20, 0.18);
+  }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Times New Roman", serif;
+    line-height: 1.65;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  main {
+    max-width: 620px;
+    width: 100%;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+  header h1 {
+    font-size: 2.1rem;
+    letter-spacing: 0.12em;
+    font-variant: small-caps;
+    text-align: center;
+    margin: 0 0 0.2rem;
+    font-weight: 500;
+  }
+  header p.tagline {
+    text-align: center;
+    color: var(--faded);
+    font-style: italic;
+    margin: 0 0 1.6rem;
+    font-size: 0.95rem;
+  }
+  #scene {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 10px 10px 0 0;
+  }
+  article {
+    box-shadow: var(--card-shadow);
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--rule);
+    background: color-mix(in srgb, var(--paper) 92%, white 8%);
+  }
+  .body-text { padding: 1.7rem 2rem 1.4rem; }
+  .body-text h2 {
+    font-size: 1.35rem;
+    margin: 0 0 1.1rem;
+    text-align: center;
+    font-weight: 500;
+    font-variant: small-caps;
+    letter-spacing: 0.05em;
+  }
+  .body-text p { margin: 0 0 1rem; text-indent: 1.4em; }
+  .body-text p:first-of-type { text-indent: 0; }
+  .body-text p:first-of-type::first-letter {
+    font-size: 2.6em;
+    float: left;
+    line-height: 0.85;
+    padding: 0.06em 0.08em 0 0;
+    color: var(--accent);
+  }
+  .moral {
+    border-top: 1px solid var(--rule);
+    padding: 1.1rem 2rem 1.4rem;
+    font-style: italic;
+    text-align: center;
+    color: var(--accent);
+  }
+  .moral strong { font-style: normal; font-variant: small-caps; letter-spacing: 0.08em; font-weight: 600; }
+  footer {
+    margin-top: 1.6rem;
+    display: flex;
+    gap: 0.8rem;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  button {
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.55rem 1.3rem;
+    border-radius: 999px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent);
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent); color: var(--paper); }
+  .seed-label { color: var(--faded); font-size: 0.85rem; }
+  .seed-label code { font-family: inherit; }
+  a.seed-link { color: var(--faded); text-decoration: underline dotted; cursor: pointer; }
+</style>
+
+<main>
+  <header>
+    <h1>Fablewood</h1>
+    <p class="tagline">a small wood where every seed grows a story</p>
+  </header>
+  <article>
+    <svg id="scene" viewBox="0 0 620 200" role="img" aria-label="A stylized scene of the Fablewood"></svg>
+    <div class="body-text" id="story"></div>
+    <div class="moral" id="moral"></div>
+  </article>
+  <footer>
+    <button id="again">Tell another</button>
+    <span class="seed-label">seed <a class="seed-link" id="seedlink" title="Copy link to this fable"><code id="seedval"></code></a></span>
+  </footer>
+</main>
+
+<script>
+"use strict";
+
+/* ---------- seeded randomness ---------- */
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+let rng = Math.random;
+const pick = (arr) => arr[Math.floor(rng() * arr.length)];
+const chance = (p) => rng() < p;
+
+/* ---------- the bestiary ---------- */
+const ANIMALS = [
+  { name: "Fox",      emoji: "🦊", epithets: ["of the bramble ridge", "with the white-tipped tail", "who knew every path twice over"] },
+  { name: "Owl",      emoji: "🦉", epithets: ["of the hollow oak", "who had counted many winters", "whom the young birds feared to ask questions"] },
+  { name: "Hare",     emoji: "🐇", epithets: ["of the long meadow", "swiftest in the wood", "youngest of nine brothers"] },
+  { name: "Tortoise", emoji: "🐢", epithets: ["of the reedy pond", "who had outlived three oaks", "who never once arrived early"] },
+  { name: "Badger",   emoji: "🦡", epithets: ["of the deep sett", "whose word was iron", "who dug where others only pointed"] },
+  { name: "Crow",     emoji: "🐦‍⬛", epithets: ["of the lightning-struck pine", "who collected what glittered", "who heard every rumor first"] },
+  { name: "Mouse",    emoji: "🐭", epithets: ["of the miller's field", "smallest in the wood", "whom nobody thought to count"] },
+  { name: "Bear",     emoji: "🐻", epithets: ["of the honey slopes", "who slept through arguments", "whose shadow arrived before he did"] },
+  { name: "Hedgehog", emoji: "🦔", epithets: ["of the leaf-pile", "who trusted his own back", "who rolled through troubles rather than around them"] },
+  { name: "Squirrel", emoji: "🐿️", epithets: ["of the tall beech", "who buried more than she remembered", "who never sat still through a whole sentence"] },
+  { name: "Frog",     emoji: "🐸", epithets: ["of the singing marsh", "loudest at dusk", "who believed the pond was the whole world"] },
+  { name: "Wolf",     emoji: "🐺", epithets: ["of the far ridge", "who walked alone by choice", "whose promises were made of weather"] },
+];
+
+const PRONOUNS = [
+  { subj: "he", obj: "him", poss: "his" },
+  { subj: "she", obj: "her", poss: "her" },
+];
+
+const FLAWS = [
+  {
+    name: "greed",
+    tempted: "wanted all of it, and wanted it alone",
+    act: "took far more than {poss} share, and then reached for the rest",
+    cost: "and in grasping for everything, {subj} was left holding nothing",
+    morals: ["Grasp at all, and hold nothing.", "Enough is a feast to those who can see it."],
+  },
+  {
+    name: "haste",
+    tempted: "could not bear to wait a single breath longer",
+    act: "rushed ahead without looking where the ground was soft",
+    cost: "and {poss} hurry cost {obj} twice the time and half {poss} dignity",
+    morals: ["The shortest road is rarely the one taken at a run.", "Hurry is the thief that robs its own house."],
+  },
+  {
+    name: "vanity",
+    tempted: "was already composing the song the wood would sing about {obj}",
+    act: "paused to admire {poss} own cleverness at the worst possible moment",
+    cost: "and while {subj} polished {poss} reflection, the moment slipped away",
+    morals: ["A mirror makes a poor lantern.", "Those who perform their virtue seldom practice it."],
+  },
+  {
+    name: "envy",
+    tempted: "could think only of what the other had that {subj} did not",
+    act: "spent {poss} strength measuring the other's portion instead of tending {poss} own",
+    cost: "and envy ate {poss} supper long before winter could",
+    morals: ["Envy counts the neighbor's harvest and lets its own field go to weeds.", "No one grows taller by wishing another shorter."],
+  },
+  {
+    name: "boastfulness",
+    tempted: "announced the victory before the work had begun",
+    act: "told everyone how easily it would be done, and settled in to be admired",
+    cost: "and {poss} fine words stood there, finished, beside an unfinished deed",
+    morals: ["The loudest promise makes the quietest supper.", "Deeds are silent; only their absence is loud."],
+  },
+  {
+    name: "stubbornness",
+    tempted: "had decided already, and would not undecide for anyone",
+    act: "refused every offered hand, insisting {poss} own way was the only way",
+    cost: "and the wall {subj} would not walk around, {subj} wore {poss} head against",
+    morals: ["A closed ear keeps company with an empty bowl.", "It is no shame to turn when the path does."],
+  },
+];
+
+const VIRTUES = [
+  {
+    name: "patience",
+    deed: "waited, quiet as roots, until the moment ripened",
+    reward: "and what the wood withheld from the hurried, it handed gently to {obj}",
+    morals: ["Patience is the slowest way and the only one that arrives.", "What ripens slowly feeds the longest winter."],
+  },
+  {
+    name: "generosity",
+    deed: "shared the little {subj} had without weighing it first",
+    reward: "and the little {subj} gave away came back to {obj} grown larger, as given things do",
+    morals: ["What is shared is not divided but multiplied.", "An open paw is never long empty."],
+  },
+  {
+    name: "diligence",
+    deed: "did the dull work first, and did it whole",
+    reward: "and when the hard season came, it found {obj} already ready",
+    morals: ["Small work done daily outbuilds great work done someday.", "The ant's house is boring, and warm."],
+  },
+  {
+    name: "honesty",
+    deed: "told the plain truth though a prettier lie stood closer",
+    reward: "and the whole wood learned that {poss} word, once given, held like oak",
+    morals: ["A plain truth wears better than a fine lie.", "Trust is slow to plant and quick to burn; tend it."],
+  },
+  {
+    name: "kindness",
+    deed: "stopped for the one everyone else had stepped over",
+    reward: "and help returned to {obj} later from the smallest, least expected quarter",
+    morals: ["No kindness is wasted, though its return travels slowly.", "The small you help today holds up the branch you'll need tomorrow."],
+  },
+  {
+    name: "humility",
+    deed: "asked for help plainly, without pretending {subj} needed none",
+    reward: "and where pride would have stood alone in the rain, {subj} stood among friends",
+    morals: ["Asking is not falling; it is reaching.", "The head that bows fits under the low door to the warm room."],
+  },
+];
+
+const SETTINGS = [
+  { time: "One frost-bright morning", place: "at the edge of the Fablewood", sky: "day" },
+  { time: "One long blue evening", place: "down by the willow ford", sky: "dusk" },
+  { time: "One restless autumn noon", place: "beneath the great beech", sky: "day" },
+  { time: "One night when the moon was a coin", place: "on the old stone wall", sky: "night" },
+  { time: "One dripping morning after rain", place: "where the two paths crossed", sky: "day" },
+  { time: "One late afternoon before the first snow", place: "near the hollow oak", sky: "dusk" },
+];
+
+const TRIALS = [
+  {
+    hook: "found {prize}, enough to matter and too little to waste",
+    prize: "a store of honeycomb left by wild bees",
+    bArrives: "arrived a moment later, having followed the same sweetness on the wind",
+  },
+  {
+    hook: "heard that {prize} would go to whoever crossed the swollen river first",
+    prize: "the last warm hollow on the sunset side",
+    bArrives: "came to the bank as well, and stood studying the brown hurry of the water",
+  },
+  {
+    hook: "discovered {prize} half-buried where the storm had passed",
+    prize: "a cache of acorns, sweet chestnuts, and one bright red apple",
+    bArrives: "happened along the same path, thin from the poor season",
+  },
+  {
+    hook: "learned the Crows had proclaimed a contest, with {prize} as the wager",
+    prize: "first drink at the deep well all through the dry month",
+    bArrives: "had entered too, saying little, as was {poss} habit",
+  },
+  {
+    hook: "came upon a young sparrow tangled in burdock, and near it {prize}",
+    prize: "the shortcut through the thorn hedge that only the sparrow knew",
+    bArrives: "stopped at the same bend, drawn by the small commotion",
+  },
+];
+
+/* ---------- prose helpers ---------- */
+function fill(template, ch) {
+  return template
+    .replaceAll("{subj}", ch.pron.subj)
+    .replaceAll("{obj}", ch.pron.obj)
+    .replaceAll("{poss}", ch.pron.poss);
+}
+function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+/* ---------- the storyteller ---------- */
+function tellFable() {
+  const setting = pick(SETTINGS);
+  const trial = pick(TRIALS);
+
+  const animalA = pick(ANIMALS);
+  let animalB = pick(ANIMALS);
+  while (animalB === animalA) animalB = pick(ANIMALS);
+
+  const A = { ...animalA, pron: pick(PRONOUNS), epithet: pick(animalA.epithets) };
+  const B = { ...animalB, pron: pick(PRONOUNS), epithet: pick(animalB.epithets) };
+
+  const flaw = pick(FLAWS);
+  const virtue = pick(VIRTUES);
+  const redemption = chance(0.35); // most fables are cautionary; some end in grace
+
+  const paras = [];
+
+  paras.push(
+    `${setting.time}, ${setting.place}, the ${A.name} ${A.epithet} ` +
+    fill(trial.hook.replaceAll("{prize}", trial.prize), A) + `.`
+  );
+
+  paras.push(
+    `${cap(A.pron.subj)} was not alone for long. The ${B.name} ${B.epithet} ` +
+    fill(trial.bArrives, B) + `.`
+  );
+
+  paras.push(
+    `Now the ${A.name} ` + fill(flaw.tempted, A) +
+    `, for ${flaw.name} had ridden on ${A.pron.poss} back since ${A.pron.subj} was small. ` +
+    `The ${B.name}, for ${B.pron.poss} part, ` + fill(virtue.deed, B) + `.`
+  );
+
+  if (redemption) {
+    paras.push(
+      `And the ${A.name} very nearly ` + fill(flaw.act, A).replace(/^took/, "took") + `. ` +
+      `But watching the ${B.name}, something in ${A.pron.obj} turned, the way a leaf turns before rain. ` +
+      `${cap(A.pron.subj)} set ${A.pron.poss} ${flaw.name} down — it was heavier than it looked — and did as the ${B.name} did.`
+    );
+    paras.push(
+      `So the two of them managed together what neither would have kept alone, ` +
+      fill(virtue.reward, B).replace(/^and /, "and ") + `.`
+    );
+  } else {
+    paras.push(
+      `So the ${A.name} ` + fill(flaw.act, A) + `, ` + fill(flaw.cost, A) + `.`
+    );
+    paras.push(
+      `The ${B.name} said nothing, for there was nothing kind to say, ` +
+      fill(virtue.reward, B) + `. The wood keeps its own accounts.`
+    );
+  }
+
+  const moral = redemption ? pick(virtue.morals) : pick(flaw.morals);
+  const title = redemption
+    ? `The ${A.name} & the ${B.name}`
+    : `The ${A.name}'s ${cap(flaw.name)}`;
+
+  return { title, paras, moral, A, B, sky: setting.sky };
+}
+
+/* ---------- the scene ---------- */
+function drawScene(f) {
+  const skies = {
+    day:   { top: "#bcd6e4", bottom: "#e8ead8", orb: "#f2d98c", orbY: 46 },
+    dusk:  { top: "#5c5470", bottom: "#d9a06b", orb: "#e8b26a", orbY: 120 },
+    night: { top: "#1d2432", bottom: "#3a4457", orb: "#e6e2d0", orbY: 42 },
+  };
+  const s = skies[f.sky];
+  const trees = [];
+  for (let i = 0; i < 11; i++) {
+    const x = 15 + i * 58 + (rng() * 26 - 13);
+    const h = 55 + rng() * 55;
+    const w = 26 + rng() * 22;
+    trees.push(`<path d="M ${x} 200 L ${x} ${200 - h * 0.35} L ${x - w / 2} ${200 - h * 0.35} L ${x} ${200 - h} L ${x + w / 2} ${200 - h * 0.35} L ${x} ${200 - h * 0.35}" fill="rgba(30,40,30,${f.sky === "night" ? 0.85 : 0.55})"/>`);
+  }
+  const stars = [];
+  if (f.sky === "night") {
+    for (let i = 0; i < 40; i++) {
+      stars.push(`<circle cx="${rng() * 620}" cy="${rng() * 120}" r="${0.6 + rng()}" fill="#e6e2d0" opacity="${0.4 + rng() * 0.6}"/>`);
+    }
+  }
+  document.getElementById("scene").innerHTML = `
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${s.top}"/><stop offset="1" stop-color="${s.bottom}"/>
+    </linearGradient></defs>
+    <rect width="620" height="200" fill="url(#sky)"/>
+    ${stars.join("")}
+    <circle cx="520" cy="${s.orbY}" r="22" fill="${s.orb}" opacity="0.95"/>
+    <ellipse cx="180" cy="215" rx="260" ry="45" fill="rgba(60,70,45,0.45)"/>
+    <ellipse cx="480" cy="220" rx="300" ry="55" fill="rgba(50,60,40,0.55)"/>
+    ${trees.join("")}
+    <text x="200" y="188" font-size="30" text-anchor="middle">${f.A.emoji}</text>
+    <text x="420" y="188" font-size="30" text-anchor="middle">${f.B.emoji}</text>`;
+}
+
+/* ---------- the page ---------- */
+function newSeed() { return Math.floor(Math.random() * 0xffffffff); }
+
+function render(seed) {
+  rng = mulberry32(seed);
+  const f = tellFable();
+  drawScene(f);
+  document.getElementById("story").innerHTML =
+    `<h2>${f.title}</h2>` + f.paras.map((p) => `<p>${p}</p>`).join("");
+  document.getElementById("moral").innerHTML = `<strong>Moral.</strong> ${f.moral}`;
+  document.getElementById("seedval").textContent = seed.toString(36);
+  history.replaceState(null, "", "#" + seed.toString(36));
+}
+
+function seedFromHash() {
+  const h = location.hash.slice(1);
+  if (!h) return null;
+  const n = parseInt(h, 36);
+  return Number.isFinite(n) ? n : null;
+}
+
+document.getElementById("again").addEventListener("click", () => render(newSeed()));
+document.getElementById("seedlink").addEventListener("click", () => {
+  navigator.clipboard?.writeText(location.href);
+});
+window.addEventListener("hashchange", () => {
+  const s = seedFromHash();
+  if (s !== null) render(s);
+});
+
+render(seedFromHash() ?? newSeed());
+</script>

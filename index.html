@@ -175,6 +175,11 @@ const ANIMALS = [
   { name: "Squirrel", emoji: "🐿️", epithets: ["of the tall beech", "who buried more than she remembered", "who never sat still through a whole sentence"] },
   { name: "Frog",     emoji: "🐸", epithets: ["of the singing marsh", "loudest at dusk", "who believed the pond was the whole world"] },
   { name: "Wolf",     emoji: "🐺", epithets: ["of the far ridge", "who walked alone by choice", "whose promises were made of weather"] },
+  { name: "Stag",     emoji: "🦌", epithets: ["of the high clearing", "whose antlers snagged the low sun", "who mistook being seen for being known"] },
+  { name: "Otter",    emoji: "🦦", epithets: ["of the mill-race", "who did every chore as if it were a game", "who never met a river too cold to argue with"] },
+  { name: "Boar",     emoji: "🐗", epithets: ["of the oak-mast hollow", "who apologized to no one, ever", "who argued with tree roots and won"] },
+  { name: "Beaver",   emoji: "🦫", epithets: ["of the dammed stream", "who measured the wood in work left to do", "who never saw a river that could not be improved"] },
+  { name: "Swan",     emoji: "🦢", epithets: ["of the still water", "who bowed to the swan in the water each morning", "who considered the whole lake a formality"] },
 ];
 
 const PRONOUNS = [
@@ -225,6 +230,20 @@ const FLAWS = [
     cost: "and the wall {subj} would not walk around, {subj} wore {poss} head against",
     morals: ["A closed ear keeps company with an empty bowl.", "It is no shame to turn when the path does."],
   },
+  {
+    name: "cowardice",
+    tempted: "wanted nothing so much as to be somewhere else entirely",
+    act: "slipped away at the first crack of a twig, leaving the matter to braver feet",
+    cost: "and what {subj} ran from was small, but what {subj} ran past was not",
+    morals: ["A shadow measured from a distance is always taller.", "Run from every rustle and you will run past your supper."],
+  },
+  {
+    name: "gossip",
+    tempted: "itched to carry the news to every burrow, and the itch was stronger than the news deserved",
+    act: "told the whole wood before bothering to learn whether it was true",
+    cost: "and the story came home at last wearing {poss} own name on it",
+    morals: ["What is whispered at the wall is shouted at the well.", "A tale grows a tail at every telling."],
+  },
 ];
 
 const VIRTUES = [
@@ -264,6 +283,18 @@ const VIRTUES = [
     reward: "and where pride would have stood alone in the rain, {subj} stood among friends",
     morals: ["Asking is not falling; it is reaching.", "The head that bows fits under the low door to the warm room."],
   },
+  {
+    name: "courage",
+    deed: "stood where {subj} would much rather have run, and let the fear pass through {obj} like wind through branches",
+    reward: "and the wood, which forgets a great deal, remembered exactly where {subj} had stood",
+    morals: ["Courage is not the absence of trembling but the staying put.", "Fear knocks at every door; it cannot make you answer twice."],
+  },
+  {
+    name: "gratitude",
+    deed: "gave thanks for what the day had brought, small as it was, and counted it twice to be sure",
+    reward: "and the day, so thanked, seemed to find a little more to give {obj}",
+    morals: ["The thankful eye finds two harvests in one field.", "What is received as a gift is never counted as too little."],
+  },
 ];
 
 const SETTINGS = [
@@ -300,6 +331,21 @@ const TRIALS = [
     hook: "came upon a young sparrow tangled in burdock, and near it {prize}",
     prize: "the shortcut through the thorn hedge that only the sparrow knew",
     bArrives: "stopped at the same bend, drawn by the small commotion",
+  },
+  {
+    hook: "felt the first hard sleet of the season and remembered {prize}, a squeeze for one and a misery for two",
+    prize: "a dry gap beneath the fallen fir, roofed over with last year's needles",
+    bArrives: "came through the same weather, soaked down to something smaller than {poss} usual self",
+  },
+  {
+    hook: "found, lying in the open path, {prize}, and knew at once whose it was",
+    prize: "a silver button, mourned loudly up and down the wood for a week",
+    bArrives: "came around the bend just then, and saw the glint of it at once",
+  },
+  {
+    hook: "was owed {prize} by the Heron, and had come at last to collect",
+    prize: "a winter's worth of dried fish, promised back in the green months",
+    bArrives: "arrived at the Heron's door in the same hour, carrying a claim of {poss} own",
   },
 ];
 

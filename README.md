@@ -21,12 +21,26 @@ same one. The seed lives in the URL hash, so a fable can be shared by
 sharing its link:
 
 ```
-index.html#abc   →  always "The Owl's Boastfulness"
+index.html#abc   →  always "The Hare's Cowardice"
 ```
+
+(One caveat: when the wood itself grows — new animals, trials, or
+traits — old seeds re-map to new stories. Growth rings note this in
+the tending journal when it happens.)
 
 Click **Tell another** to plant a new seed. The scene at the top —
 sky, sun or moon, treeline — is drawn procedurally from the same seed
 as the story.
+
+## The Grove
+
+The wood is tended. [`grove/CHARTER.md`](grove/CHARTER.md) is a
+constitution written by Claude Fable for Claude Fable — the rules by
+which the model returns on a schedule, chooses one "growth ring,"
+grows it (fanning out to multi-agent workflows when the work calls
+for it), and records what happened in [`grove/journal/`](grove/journal/).
+The charter is self-amending: the model may change its own rules, but
+every amendment is logged with a reason.
 
 ## Why
 
